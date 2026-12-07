@@ -1,1 +1,11 @@
-{}
+{
+  "finished_at": "2026-12-07T22:15:52+00:00",
+  "companies": 90,
+  "open_postings": 13390,
+  "new_postings": 13390,
+  "errors": 0,
+  "accounts_scored": {
+    "ai_infra": 49,
+    "gtm_tools": 69
+  }
+}
