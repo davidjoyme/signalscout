@@ -1,0 +1,115 @@
+[
+ {
+  "id": "a1b2-1",
+  "text": "Revenue Operations Manager",
+  "categories": {
+   "team": "Sales",
+   "department": "Sales",
+   "location": "Austin, TX",
+   "commitment": "Full-time"
+  },
+  "createdAt": 1796212800000,
+  "hostedUrl": "https://jobs.lever.co/globex/a1b2-1",
+  "applyUrl": "https://jobs.lever.co/globex/a1b2-1/apply",
+  "descriptionPlain": "Own Salesforce, territory planning and forecasting.",
+  "description": "<div>Own Salesforce, territory planning and forecasting.</div>",
+  "lists": [],
+  "additionalPlain": "",
+  "workplaceType": "remote"
+ },
+ {
+  "id": "a1b2-2",
+  "text": "GTM Engineer",
+  "categories": {
+   "team": "Growth",
+   "department": "Growth",
+   "location": "Remote",
+   "commitment": "Full-time"
+  },
+  "createdAt": 1796385600000,
+  "hostedUrl": "https://jobs.lever.co/globex/a1b2-2",
+  "applyUrl": "https://jobs.lever.co/globex/a1b2-2/apply",
+  "descriptionPlain": "Build outbound automation in Clay and n8n.",
+  "description": "<div>Build outbound automation in Clay and n8n.</div>",
+  "lists": [
+   {
+    "text": "What you'll use",
+    "content": "<li>Clay</li><li>HubSpot</li>"
+   }
+  ],
+  "additionalPlain": "",
+  "workplaceType": "remote"
+ },
+ {
+  "id": "a1b2-3",
+  "text": "Sales Development Representative",
+  "categories": {
+   "team": "Sales",
+   "department": "Sales",
+   "location": "Austin, TX",
+   "commitment": "Full-time"
+  },
+  "createdAt": 1795953600000,
+  "hostedUrl": "https://jobs.lever.co/globex/a1b2-3",
+  "applyUrl": "https://jobs.lever.co/globex/a1b2-3/apply",
+  "descriptionPlain": "Prospect.",
+  "description": "<div>Prospect.</div>",
+  "lists": [],
+  "additionalPlain": "",
+  "workplaceType": "remote"
+ },
+ {
+  "id": "a1b2-4",
+  "text": "Sales Development Representative",
+  "categories": {
+   "team": "Sales",
+   "department": "Sales",
+   "location": "Denver, CO",
+   "commitment": "Full-time"
+  },
+  "createdAt": 1795953600000,
+  "hostedUrl": "https://jobs.lever.co/globex/a1b2-4",
+  "applyUrl": "https://jobs.lever.co/globex/a1b2-4/apply",
+  "descriptionPlain": "Prospect.",
+  "description": "<div>Prospect.</div>",
+  "lists": [],
+  "additionalPlain": "",
+  "workplaceType": "remote"
+ },
+ {
+  "id": "a1b2-5",
+  "text": "Manager, Sales Development",
+  "categories": {
+   "team": "Sales",
+   "department": "Sales",
+   "location": "Austin, TX",
+   "commitment": "Full-time"
+  },
+  "createdAt": 1795780800000,
+  "hostedUrl": "https://jobs.lever.co/globex/a1b2-5",
+  "applyUrl": "https://jobs.lever.co/globex/a1b2-5/apply",
+  "descriptionPlain": "Lead the SDR team.",
+  "description": "<div>Lead the SDR team.</div>",
+  "lists": [],
+  "additionalPlain": "",
+  "workplaceType": "remote"
+ },
+ {
+  "id": "a1b2-6",
+  "text": "Senior Software Engineer",
+  "categories": {
+   "team": "Engineering",
+   "department": "Engineering",
+   "location": "Remote",
+   "commitment": "Full-time"
+  },
+  "createdAt": 1793534400000,
+  "hostedUrl": "https://jobs.lever.co/globex/a1b2-6",
+  "applyUrl": "https://jobs.lever.co/globex/a1b2-6/apply",
+  "descriptionPlain": "Go and Postgres.",
+  "description": "<div>Go and Postgres.</div>",
+  "lists": [],
+  "additionalPlain": "",
+  "workplaceType": "remote"
+ }
+]

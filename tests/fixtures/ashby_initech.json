@@ -1,0 +1,69 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "f00-1",
+   "title": "Founding Account Executive",
+   "department": "Sales",
+   "team": "Sales",
+   "employmentType": "FullTime",
+   "location": "New York",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-01T15:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "jobUrl": "https://jobs.ashbyhq.com/initech/f00-1",
+   "applyUrl": "https://jobs.ashbyhq.com/initech/f00-1/application",
+   "descriptionHtml": "<p>Be our first sales hire.</p>",
+   "descriptionPlain": "Be our first sales hire."
+  },
+  {
+   "id": "f00-2",
+   "title": "Applied AI Engineer",
+   "department": "Engineering",
+   "team": "Engineering",
+   "employmentType": "FullTime",
+   "location": "Remote",
+   "secondaryLocations": [],
+   "publishedAt": "2026-11-10T15:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "jobUrl": "https://jobs.ashbyhq.com/initech/f00-2",
+   "applyUrl": "https://jobs.ashbyhq.com/initech/f00-2/application",
+   "descriptionHtml": "<p>Ship LLM features with RAG and evals.</p>",
+   "descriptionPlain": "Ship LLM features with RAG and evals."
+  },
+  {
+   "id": "f00-3",
+   "title": "MLOps Engineer",
+   "department": "Engineering",
+   "team": "Engineering",
+   "employmentType": "FullTime",
+   "location": "Remote",
+   "secondaryLocations": [],
+   "publishedAt": "2026-09-01T15:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "jobUrl": "https://jobs.ashbyhq.com/initech/f00-3",
+   "applyUrl": "https://jobs.ashbyhq.com/initech/f00-3/application",
+   "descriptionHtml": "<p>MLflow and Kubeflow. Old posting, outside the lookback window.</p>",
+   "descriptionPlain": "MLflow and Kubeflow. Old posting, outside the lookback window."
+  },
+  {
+   "id": "f00-4",
+   "title": "Hidden role",
+   "department": "Engineering",
+   "team": "Engineering",
+   "employmentType": "FullTime",
+   "location": "Remote",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-01T15:00:00.000+00:00",
+   "isListed": false,
+   "isRemote": true,
+   "jobUrl": "https://jobs.ashbyhq.com/initech/f00-4",
+   "applyUrl": "https://jobs.ashbyhq.com/initech/f00-4/application",
+   "descriptionHtml": "<p>Unlisted.</p>",
+   "descriptionPlain": "Unlisted."
+  }
+ ]
+}

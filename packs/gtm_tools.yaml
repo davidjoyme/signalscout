@@ -1,0 +1,74 @@
+# GTM tooling buying intent.
+# Who buys: sales engagement, data/enrichment, RevOps and CRM tooling vendors.
+# Bonus: the same list is a target list of companies hiring GTM roles.
+name: gtm_tools
+title: GTM tools
+description: Companies building RevOps, outbound and GTM-engineering functions.
+
+min_body_hits: 2
+body_weight: 0.4
+exclude:
+  - '\bintern(ship)?\b'
+  - '\bsoftware engineer\b(?!.*\b(gtm|go-to-market|growth|revenue)\b)'
+
+signals:
+  - key: first_sales_leader
+    label: Hiring a first / senior sales leader
+    weight: 3.0
+    title:
+      - '\bfounding (account executive|ae|sales)\b'
+      - '\b(head|vp|vice president|director) of sales\b'
+      - '\bchief revenue officer\b|\bcro\b'
+      - '\bfirst sales hire\b'
+    body: []
+
+  - key: gtm_engineer
+    label: Hiring a GTM engineer
+    weight: 2.5
+    title:
+      - '\bgtm engineer'
+      - '\bgo[- ]to[- ]market engineer'
+      - '\b(revenue|growth|marketing) engineer\b'
+      - '\bgtm (automation|systems)\b'
+    body:
+      - '\bclay\b'
+      - '\bn8n\b'
+      - '\bzapier\b'
+      - '\benrichment\b'
+      - '\boutbound automation\b'
+      - '\b(apollo|zoominfo)\b'
+
+  - key: revops
+    label: Building RevOps
+    weight: 2.0
+    title:
+      - '\brev(enue)? ?ops\b'
+      - '\brevenue operations\b'
+      - '\bsales operations\b|\bsales ops\b'
+      - '\b(gtm|go-to-market) operations\b'
+      - '\bmarketing operations\b'
+      - '\b(salesforce|hubspot|crm) (admin|administrator)\b'
+    body:
+      - '\bsalesforce\b'
+      - '\bhubspot\b'
+      - '\bcpq\b'
+      - '\bterritory (planning|design)\b'
+      - '\bforecasting\b'
+      - '\blead routing\b'
+
+  - key: sdr_leadership
+    label: Scaling outbound (SDR/BDR leadership)
+    weight: 2.0
+    title:
+      - '\b(sdr|bdr|sales development|business development)\b.*\b(manager|lead|director|head)\b'
+      - '\b(manager|lead|director|head)\b.*\b(sdr|bdr|sales development)\b'
+    body: []
+
+  - key: sdr_hiring
+    label: Hiring SDRs / BDRs
+    weight: 1.0
+    title:
+      - '\b(sdr|bdr)\b'
+      - '\bsales development rep'
+      - '\bbusiness development rep'
+    body: []

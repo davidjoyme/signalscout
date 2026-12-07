@@ -1,0 +1,95 @@
+# AI infrastructure buying intent.
+# Who buys: GPU clouds, inference platforms, MLOps / observability / vector DB vendors.
+name: ai_infra
+title: AI infra
+description: Companies building inference, GPU, MLOps and LLM-platform teams.
+
+# How a posting matches a signal:
+#   title  - any `title` pattern matches the job title            -> full weight
+#   body   - >= min_body_hits distinct `body` patterns match text  -> weight * body_weight
+# Patterns are case-insensitive Python regexes. `exclude` patterns veto a match on the title.
+min_body_hits: 2
+body_weight: 0.4
+exclude:
+  - '\bintern(ship)?\b'
+  - '\bsales\b'
+  - '\brecruit'
+
+signals:
+  - key: ai_leadership
+    label: Hiring an AI/ML leader (budget owner)
+    weight: 3.0
+    title:
+      - '\b(head|director|vp|vice president|chief)\b.*\b(ai|ml|machine learning|inference|llm)\b'
+      - '\b(ai|ml|machine learning)\b.*\b(head|director|lead)\b'
+    body: []
+
+  - key: inference_team
+    label: Building an inference team
+    weight: 2.5
+    title:
+      - '\binference\b'
+      - '\bmodel serving\b'
+      - '\bserving (infra|infrastructure|platform)\b'
+    body:
+      - '\bvllm\b'
+      - '\btensorrt'
+      - '\btriton\b'
+      - '\bsglang\b'
+      - '\btext generation inference\b|\btgi\b'
+      - '\bkv[- ]cache\b'
+      - '\binference (latency|throughput|optimization)\b'
+      - '\bmodel serving\b'
+
+  - key: gpu_infra
+    label: Scaling GPU / accelerator infrastructure
+    weight: 2.0
+    title:
+      - '\bgpu\b'
+      - '\bcuda\b'
+      - '\b(accelerator|hpc)\b'
+      - '\bml (infra|infrastructure|systems)\b'
+      - '\bai (infra|infrastructure)\b'
+    body:
+      - '\bcuda\b'
+      - '\bnccl\b'
+      - '\b(h100|h200|b200|gb200|a100|mi300)\b'
+      - '\bgpu (cluster|fleet|capacity|utilization)'
+      - '\bslurm\b'
+      - '\binfiniband\b'
+
+  - key: mlops_platform
+    label: Building an ML platform / MLOps
+    weight: 1.5
+    title:
+      - '\bmlops\b'
+      - '\bml ?ops\b'
+      - '\b(ml|machine learning) platform\b'
+      - '\bml engineer\b.*\bplatform\b'
+    body:
+      - '\bkubeflow\b'
+      - '\bmlflow\b'
+      - '\bfeature store\b'
+      - '\bray\b'
+      - '\bsagemaker\b'
+      - '\bvertex ai\b'
+      - '\bweights (&|and) biases\b|\bwandb\b'
+      - '\bmodel (registry|monitoring|deployment)\b'
+
+  - key: llm_platform
+    label: Building LLM / GenAI products
+    weight: 1.5
+    title:
+      - '\bllm\b'
+      - '\b(gen ?ai|generative ai)\b'
+      - '\b(applied ai|ai) engineer\b'
+      - '\bai platform\b'
+      - '\bagent(s|ic)?\b.*\bengineer\b'
+    body:
+      - '\brag\b|retrieval[- ]augmented'
+      - '\bembeddings?\b'
+      - '\bvector (database|db|search|store)\b'
+      - '\b(langchain|llamaindex|langgraph)\b'
+      - '\bevals?\b|\bevaluation harness'
+      - '\bfine[- ]tun(e|ing)\b'
+      - '\bprompt (engineering|design)\b'

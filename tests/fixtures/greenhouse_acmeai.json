@@ -1,0 +1,228 @@
+{
+ "jobs": [
+  {
+   "id": 4001,
+   "internal_job_id": 4002,
+   "title": "Senior Software Engineer, Inference",
+   "updated_at": "2026-11-28T10:00:00-05:00",
+   "first_published": "2026-11-28T10:00:00-05:00",
+   "requisition_id": null,
+   "location": {
+    "name": "San Francisco, CA"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acmeai/jobs/4001",
+   "language": "en",
+   "metadata": null,
+   "content": "&lt;p&gt;Own our model serving stack built on vLLM and TensorRT-LLM. Improve inference latency and KV cache efficiency.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "San Francisco, CA",
+     "location": "San Francisco, CA",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "id": 4002,
+   "internal_job_id": 4003,
+   "title": "Head of Machine Learning",
+   "updated_at": "2026-11-30T09:00:00-05:00",
+   "first_published": "2026-11-30T09:00:00-05:00",
+   "requisition_id": null,
+   "location": {
+    "name": "Remote - US"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acmeai/jobs/4002",
+   "language": "en",
+   "metadata": null,
+   "content": "&lt;p&gt;Lead the ML org and own our GPU budget.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Research",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "Remote - US",
+     "location": "Remote - US",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "id": 4003,
+   "internal_job_id": 4004,
+   "title": "ML Infrastructure Engineer",
+   "updated_at": "2026-11-20T09:00:00-05:00",
+   "first_published": "2026-11-20T09:00:00-05:00",
+   "requisition_id": null,
+   "location": {
+    "name": "San Francisco, CA"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acmeai/jobs/4003",
+   "language": "en",
+   "metadata": null,
+   "content": "&lt;p&gt;Run our GPU cluster of H100s with Slurm and NCCL tuning.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "San Francisco, CA",
+     "location": "San Francisco, CA",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "id": 4004,
+   "internal_job_id": 4005,
+   "title": "Account Executive, Enterprise",
+   "updated_at": "2026-11-25T09:00:00-05:00",
+   "first_published": "2026-11-25T09:00:00-05:00",
+   "requisition_id": null,
+   "location": {
+    "name": "New York, NY"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acmeai/jobs/4004",
+   "language": "en",
+   "metadata": null,
+   "content": "&lt;p&gt;Sell our inference platform to enterprise buyers.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Sales",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "New York, NY",
+     "location": "New York, NY",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "id": 4005,
+   "internal_job_id": 4006,
+   "title": "Senior Software Engineer, Inference",
+   "updated_at": "2026-12-03T09:00:00-05:00",
+   "first_published": "2026-12-03T09:00:00-05:00",
+   "requisition_id": null,
+   "location": {
+    "name": "San Francisco, CA"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acmeai/jobs/4005",
+   "language": "en",
+   "metadata": null,
+   "content": "&lt;p&gt;Repost of the inference role. vLLM, Triton.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "San Francisco, CA",
+     "location": "San Francisco, CA",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "id": 4006,
+   "internal_job_id": 4007,
+   "title": "Backend Engineer",
+   "updated_at": "2026-12-01T09:00:00-05:00",
+   "first_published": "2026-12-01T09:00:00-05:00",
+   "requisition_id": null,
+   "location": {
+    "name": "Remote"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acmeai/jobs/4006",
+   "language": "en",
+   "metadata": null,
+   "content": "&lt;p&gt;Build APIs for our RAG product: embeddings, vector database, evals.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "Remote",
+     "location": "Remote",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "id": 4007,
+   "internal_job_id": 4008,
+   "title": "Machine Learning Intern, Inference",
+   "updated_at": "2026-12-02T09:00:00-05:00",
+   "first_published": "2026-12-02T09:00:00-05:00",
+   "requisition_id": null,
+   "location": {
+    "name": "San Francisco, CA"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acmeai/jobs/4007",
+   "language": "en",
+   "metadata": null,
+   "content": "&lt;p&gt;Summer internship.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "San Francisco, CA",
+     "location": "San Francisco, CA",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  }
+ ]
+}

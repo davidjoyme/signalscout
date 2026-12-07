@@ -1,0 +1,43 @@
+name: daily-pipeline
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 10:17 UTC every day (5:17am ET)
+  workflow_dispatch: {}      # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write            # to commit status/last_run.json
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Collect, detect, score
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SIGNALSCOUT_USER_AGENT: "SignalScout/0.1 (+https://github.com/${{ github.repository }})"
+        run: python -m signalscout run
+
+      # Committing a small status file keeps the repo active, so GitHub doesn't
+      # switch off this schedule after 60 days, and gives a public freshness record.
+      - name: Commit run status
+        run: |
+          git config user.name "signalscout-bot"
+          git config user.email "signalscout-bot@users.noreply.github.com"
+          git add status/last_run.json
+          git diff --cached --quiet || git commit -m "chore: daily run status"
+          git push
