@@ -1,0 +1,10 @@
+name: signalscout
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - postgresql=16     # local Postgres for running the tests (no separate install needed)
+  - pytest
+  - pip:
+      - -r requirements.txt

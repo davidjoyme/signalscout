@@ -13,9 +13,9 @@ from psycopg.rows import dict_row
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from signalscout.packs import load_all  # noqa: E402
-from signalscout.score import HALF_LIFE, LOOKBACK_DAYS, RECENT_DAYS  # noqa: E402
+from signalscout.score import HALF_LIFE, LOOKBACK_DAYS, RECENT_DAYS, SIZE_PIVOT  # noqa: E402
 
-REPO_URL = os.environ.get("SIGNALSCOUT_REPO_URL", "https://github.com/your-handle/signalscout")
+REPO_URL = os.environ.get("SIGNALSCOUT_REPO_URL", "https://github.com/davidjoyme/signalscout")
 
 st.set_page_config(page_title="SignalScout", page_icon="📡", layout="wide")
 
@@ -82,8 +82,9 @@ else:
 
 # ---------- ranked accounts ----------
 scores = query(
-    """SELECT a.domain, c.name, a.score, a.strength, a.growth_mult, a.signal_postings,
-              a.recent_postings, a.reasons, a.snapshot_date, c.ats, c.open_jobs
+    """SELECT a.domain, c.name, a.score, a.strength, a.growth_mult, a.size_mult,
+              a.signal_postings, a.recent_postings, a.verified_postings, a.reasons,
+              a.snapshot_date, c.ats, c.open_jobs
        FROM account_scores a JOIN companies c USING (domain)
        WHERE a.pack = %s
          AND a.snapshot_date = (SELECT max(snapshot_date) FROM account_scores WHERE pack = %s)
@@ -104,6 +105,14 @@ if search:
 scores = scores.head(top_n).reset_index(drop=True)
 
 
+def top_reason(reasons: list) -> str:
+    if not reasons:
+        return ""
+    r = reasons[0]
+    summary = next((e.get("summary") for e in r["examples"] if e.get("summary")), None)
+    return f"{r['label']} — “{summary}”" if summary else r["label"]
+
+
 def growth_label(g: float) -> str:
     if g >= 1.15:
         return "▲ accelerating"
@@ -116,8 +125,9 @@ table = pd.DataFrame({
     "Rank": range(1, len(scores) + 1),
     "Company": scores["name"],
     "Score": scores["score"].round(1),
-    "Why": scores["reasons"].map(lambda r: r[0]["label"] if r else ""),
+    "Why": scores["reasons"].map(top_reason),
     "Signal roles": scores["signal_postings"],
+    "LLM-verified": scores["verified_postings"],
     "Last 14d": scores["recent_postings"],
     "Hiring trend": scores["growth_mult"].map(growth_label),
     "Website": "https://" + scores["domain"],
@@ -150,6 +160,7 @@ with left:
     st.subheader(f"{acct['name']}  ·  score {acct['score']:.1f}")
     st.caption(
         f"strength {acct['strength']:.2f} × growth {acct['growth_mult']:.2f} "
+        f"× size {acct['size_mult']:.2f} "
         f"· {acct['signal_postings']} signal roles in {LOOKBACK_DAYS} days "
         f"· {int(acct['open_jobs'] or 0)} open jobs on {acct['ats'].title()}"
     )
@@ -157,8 +168,13 @@ with left:
         with st.container(border=True):
             st.markdown(f"**{r['label']}** · {r['postings']} role(s)")
             for ex in r["examples"]:
-                tag = "" if ex["source"] == "title" else f" _(matched in {ex['source']})_"
-                st.markdown(f"- [{ex['title']}]({ex['url']}) · {ex['age_days']}d ago{tag}")
+                if ex["source"] == "llm":
+                    note = f" · ✓ _{ex['summary']}_" if ex.get("summary") else " · ✓ LLM-verified"
+                elif ex["source"] == "body":
+                    note = " · _keyword match in description_"
+                else:
+                    note = " · _keyword match in title_"
+                st.markdown(f"- [{ex['title']}]({ex['url']}) · {ex['age_days']}d ago{note}")
 
 with right:
     trend = query(
@@ -178,15 +194,19 @@ with right:
 with st.expander("How the score works"):
     st.markdown(
         f"""
-**score = strength × growth multiplier**
+**score = strength × growth multiplier × size multiplier**
 
 * **strength**: each matching role adds its signal weight, halved every {HALF_LIFE:.0f} days
   since it was posted. A role that triggers several signals counts once, at its top weight.
   Reposts of the same job count once.
 * **growth multiplier**: roles posted in the last {RECENT_DAYS} days vs. the pace over the
   prior {LOOKBACK_DAYS - RECENT_DAYS} days, between 0.75 and 1.5.
-* A title match counts at full weight. A match only in the description needs two or more
-  terms and counts at {pack.body_weight:.0%} weight.
+* **size multiplier**: companies with more than {SIZE_PIVOT} open jobs are scaled down
+  (500 jobs → 0.5, 2,000 → 0.38), so a startup hiring 3 SDRs outranks an enterprise hiring 3.
+* **Keywords then LLM**: keyword patterns find candidate postings. An LLM then reads each one
+  and keeps only real buying signals (✓). Postings the LLM hasn't read yet use the keyword
+  match: a title match at full weight, a description-only match at
+  {pack.body_weight:.0%} weight.
 
 Signal weights for **{pack.title}**:
 """

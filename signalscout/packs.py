@@ -17,6 +17,7 @@ class Signal:
     weight: float
     title: list[re.Pattern]
     body: list[re.Pattern]
+    description: str = ""
 
 
 @dataclass
@@ -37,6 +38,11 @@ class Pack:
     exclude: list[re.Pattern] = field(default_factory=list)
     min_body_hits: int = 2
     body_weight: float = 0.4
+    llm_instructions: str = ""
+    raw: dict = field(default_factory=dict, repr=False)
+
+    def signal(self, key: str) -> Signal | None:
+        return next((s for s in self.signals if s.key == key), None)
 
     def match(self, title: str, body: str = "") -> list[Match]:
         """Return every signal this posting triggers (at most one Match per signal)."""
@@ -80,6 +86,7 @@ def load_pack(path: Path) -> Pack:
             weight=float(s.get("weight", 1.0)),
             title=_compile(s.get("title")),
             body=_compile(s.get("body")),
+            description=(s.get("description") or s["label"]).strip(),
         )
         for s in raw["signals"]
     ]
@@ -91,6 +98,8 @@ def load_pack(path: Path) -> Pack:
         exclude=_compile(raw.get("exclude")),
         min_body_hits=int(raw.get("min_body_hits", 2)),
         body_weight=float(raw.get("body_weight", 0.4)),
+        llm_instructions=(raw.get("llm_instructions") or "").strip(),
+        raw=raw,
     )
 
 

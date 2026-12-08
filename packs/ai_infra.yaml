@@ -15,9 +15,20 @@ exclude:
   - '\bsales\b'
   - '\brecruit'
 
+llm_instructions: |
+  A posting counts only if the role itself builds, runs or scales AI/ML infrastructure inside
+  the hiring company: training or serving models, GPU/accelerator capacity, ML platforms, or
+  LLM-powered products. That team will need to buy compute, tooling or services.
+  Do NOT count:
+  - sales, marketing, solutions/sales engineering, support, recruiting or partnerships roles
+  - roles where AI terms describe the product the company sells (for example a database company
+    hiring a product marketer for its vector search feature)
+  - general software roles that only mention AI, LLMs or "a fast-paced AI company" in passing
+
 signals:
   - key: ai_leadership
     label: Hiring an AI/ML leader (budget owner)
+    description: "A senior leader (head, director, VP, chief) who owns an AI/ML/inference org and its budget."
     weight: 3.0
     title:
       - '\b(head|director|vp|vice president|chief)\b.*\b(ai|ml|machine learning|inference|llm)\b'
@@ -26,6 +37,7 @@ signals:
 
   - key: inference_team
     label: Building an inference team
+    description: "Engineers who build or optimize model serving / inference systems."
     weight: 2.5
     title:
       - '\binference\b'
@@ -43,6 +55,7 @@ signals:
 
   - key: gpu_infra
     label: Scaling GPU / accelerator infrastructure
+    description: "Engineers who run or scale GPU/accelerator clusters or low-level ML systems."
     weight: 2.0
     title:
       - '\bgpu\b'
@@ -60,6 +73,7 @@ signals:
 
   - key: mlops_platform
     label: Building an ML platform / MLOps
+    description: "Engineers who build an internal ML platform: training pipelines, deployment, monitoring."
     weight: 1.5
     title:
       - '\bmlops\b'
@@ -78,6 +92,7 @@ signals:
 
   - key: llm_platform
     label: Building LLM / GenAI products
+    description: "Engineers who build LLM/GenAI features or platforms (RAG, agents, evals, fine-tuning)."
     weight: 1.5
     title:
       - '\bllm\b'

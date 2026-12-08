@@ -26,7 +26,7 @@ FETCHERS = {
 def run_all(conn):
     load_seeds(conn, SEEDS)
     c = collect(conn, FETCHERS)
-    d = detect(conn)
+    d = detect(conn, now=NOW)
     s = score(conn, now=NOW)
     conn.commit()
     return c, d, s
@@ -71,7 +71,7 @@ def test_rerun_is_idempotent_and_tracks_closures(db_conn):
     ).fetchall()
     assert [r["title"] for r in closed] == ["GTM Engineer"]
     # Recently closed postings still count as signal (the company was hiring).
-    detect(db_conn)
+    detect(db_conn, now=NOW)
     score(db_conn, now=NOW)
     gtm = top(db_conn, "gtm_tools")
     assert any(r["signal"] == "gtm_engineer" for r in gtm[0]["reasons"])

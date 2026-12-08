@@ -80,3 +80,26 @@ FROM signals s
 JOIN postings p ON p.id = s.posting_id
 JOIN companies c ON c.domain = p.domain
 GROUP BY 1, 2, 3, 4, 5, 6;
+
+-- ---------- Step 2: LLM classification ----------
+
+-- One LLM verdict per distinct job (content_hash) per pack per prompt version.
+-- Changing a pack's signals or instructions changes the version, so jobs get re-labeled.
+CREATE TABLE IF NOT EXISTS classifications (
+    content_hash   TEXT NOT NULL,
+    pack           TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model          TEXT NOT NULL,
+    relevant       BOOLEAN NOT NULL,
+    signals        TEXT[] NOT NULL DEFAULT '{}',
+    summary        TEXT,
+    confidence     REAL,
+    reason         TEXT,
+    posting_id     BIGINT REFERENCES postings(id) ON DELETE SET NULL,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (content_hash, pack, prompt_version)
+);
+
+ALTER TABLE signals        ADD COLUMN IF NOT EXISTS note TEXT;
+ALTER TABLE account_scores ADD COLUMN IF NOT EXISTS size_mult REAL NOT NULL DEFAULT 1.0;
+ALTER TABLE account_scores ADD COLUMN IF NOT EXISTS verified_postings INTEGER NOT NULL DEFAULT 0;

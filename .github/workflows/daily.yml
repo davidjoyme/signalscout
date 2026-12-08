@@ -26,9 +26,17 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Collect, detect, score
+      - name: Collect, classify, detect, score
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # LLM step is optional: skipped if no key is set. Add ONE of these keys as a repo secret.
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}     # Qwen (Alibaba Cloud Model Studio)
+          # Optional repo *variables* (Settings > Secrets and variables > Actions > Variables):
+          SIGNALSCOUT_LLM_PROVIDER: ${{ vars.SIGNALSCOUT_LLM_PROVIDER }}
+          SIGNALSCOUT_MODEL: ${{ vars.SIGNALSCOUT_MODEL }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          SIGNALSCOUT_LLM_MAX: "300"                               # cost cap per daily run
           SIGNALSCOUT_USER_AGENT: "SignalScout/0.1 (+https://github.com/${{ github.repository }})"
         run: python -m signalscout run
 

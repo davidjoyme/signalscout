@@ -26,7 +26,7 @@ _load_dotenv()
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
 USER_AGENT = os.environ.get(
-    "SIGNALSCOUT_USER_AGENT", "SignalScout/0.1 (+https://github.com/your-handle/signalscout)"
+    "SIGNALSCOUT_USER_AGENT", "SignalScout/0.1 (+https://github.com/davidjoyme/signalscout)"
 )
 HTTP_TIMEOUT = float(os.environ.get("SIGNALSCOUT_HTTP_TIMEOUT", "20"))
 # Pause between requests to the same ATS, in seconds. Be a polite client.

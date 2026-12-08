@@ -11,9 +11,19 @@ exclude:
   - '\bintern(ship)?\b'
   - '\bsoftware engineer\b(?!.*\b(gtm|go-to-market|growth|revenue)\b)'
 
+llm_instructions: |
+  A posting counts only if the role builds or scales the hiring company's own go-to-market
+  engine: sales leadership, outbound/SDR teams, revenue operations, or GTM engineering. That
+  team will need to buy sales, data and RevOps tools.
+  Do NOT count:
+  - engineering roles that build the company's product (even if the product is a sales tool)
+  - account executives, customer success or support roles with no outbound or ops ownership
+  - roles that only mention Salesforce or HubSpot as a tool they will use occasionally
+
 signals:
   - key: first_sales_leader
     label: Hiring a first / senior sales leader
+    description: "A first or senior sales leader: founding AE, head/VP/director of sales, CRO."
     weight: 3.0
     title:
       - '\bfounding (account executive|ae|sales)\b'
@@ -24,6 +34,7 @@ signals:
 
   - key: gtm_engineer
     label: Hiring a GTM engineer
+    description: "An engineer who automates GTM work: enrichment, outbound workflows, CRM data (Clay, n8n, APIs)."
     weight: 2.5
     title:
       - '\bgtm engineer'
@@ -40,6 +51,7 @@ signals:
 
   - key: revops
     label: Building RevOps
+    description: "Revenue, sales or marketing operations: CRM ownership, territories, forecasting, routing."
     weight: 2.0
     title:
       - '\brev(enue)? ?ops\b'
@@ -58,6 +70,7 @@ signals:
 
   - key: sdr_leadership
     label: Scaling outbound (SDR/BDR leadership)
+    description: "A manager or leader of an SDR/BDR team."
     weight: 2.0
     title:
       - '\b(sdr|bdr|sales development|business development)\b.*\b(manager|lead|director|head)\b'
@@ -66,6 +79,7 @@ signals:
 
   - key: sdr_hiring
     label: Hiring SDRs / BDRs
+    description: "An individual SDR/BDR role (outbound prospecting)."
     weight: 1.0
     title:
       - '\b(sdr|bdr)\b'
