@@ -1,13 +1,13 @@
 {
-  "finished_at": "2026-12-14T02:10:07+00:00",
+  "finished_at": "2026-12-15T07:47:25+00:00",
   "companies": 90,
-  "open_postings": 13401,
-  "new_postings": 13,
+  "open_postings": 13319,
+  "new_postings": 277,
   "errors": 0,
   "llm_labeled": 0,
   "llm_backlog": 0,
   "accounts_scored": {
-    "ai_infra": 46,
+    "ai_infra": 47,
     "gtm_tools": 67
   }
 }
