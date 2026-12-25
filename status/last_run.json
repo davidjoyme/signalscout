@@ -1,8 +1,8 @@
 {
-  "finished_at": "2026-12-24T17:31:11+00:00",
+  "finished_at": "2026-12-25T17:26:29+00:00",
   "companies": 90,
-  "open_postings": 13074,
-  "new_postings": 140,
+  "open_postings": 13043,
+  "new_postings": 15,
   "errors": 0,
   "llm_labeled": 0,
   "llm_backlog": 0,
